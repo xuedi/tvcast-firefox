@@ -1,0 +1,22 @@
+.tvcast-btn {
+  position: absolute; top: 12px; right: 12px; z-index: 80;
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(0, 0, 0, .6); color: #fff; cursor: pointer;
+  opacity: 0; transition: opacity .2s, background-color .2s;
+}
+.tvcast-btn svg { width: 26px; height: 26px; }
+.html5-video-player:hover .tvcast-btn, .tvcast-btn:focus-visible, .tvcast-btn.busy { opacity: 1; }
+.tvcast-btn:hover { background: #9141ac; }
+.tvcast-btn.busy { animation: tvcast-pulse 1s ease-in-out infinite; }
+.ytp-fullscreen .tvcast-btn { top: 64px; right: 24px; }
+@media (hover: none) { .tvcast-btn { opacity: .8; } }
+@keyframes tvcast-pulse { 50% { background: #9141ac; } }
+
+.tvcast-toast {
+  position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%); z-index: 2147483647;
+  max-width: min(90vw, 36rem); padding: 10px 16px; border-radius: 8px;
+  background: #212121; color: #fff; font: 500 14px/1.4 Roboto, Arial, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .4);
+}
+.tvcast-toast.err { background: #b3261e; }

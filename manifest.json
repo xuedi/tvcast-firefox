@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "tvcast",
+  "version": "0.1.0",
+  "description": "Play the YouTube video you are watching on your TV, through your own tvcast. The TV needs no internet.",
+  "homepage_url": "https://github.com/xuedi/tvcast-firefox",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tvcast-firefox@xuedi.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    },
+    "gecko_android": { "strict_min_version": "142.0" }
+  },
+  "icons": { "48": "icons/tv.svg", "96": "icons/tv.svg" },
+  "permissions": ["storage", "contextMenus"],
+  "background": { "scripts": ["background.js"] },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_title": "Play on TV", "default_icon": { "16": "icons/tv.svg", "32": "icons/tv.svg" } },
+  "options_ui": { "page": "options.html" },
+  "content_security_policy": { "extension_pages": "script-src 'self'" }
+}

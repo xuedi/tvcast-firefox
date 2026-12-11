@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tvcast</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<form id="form">
+  <label for="addr">Your tvcast's address</label>
+  <input id="addr" name="addr" placeholder="http://192.168.1.10:8096" autocomplete="off" spellcheck="false" inputmode="url">
+  <p class="help">The address you open tvcast at in this browser: its machine on your network and its port, such as
+  <code>http://192.168.1.10:8096</code>. The add-on sends a video's link and where to start to this address, and to nothing else.
+  YouTube has to be switched on in tvcast's Settings (it needs yt-dlp).</p>
+  <div class="actions">
+    <button type="submit">Save</button>
+    <button type="button" id="test" class="second">Test</button>
+  </div>
+  <p id="out" role="status"></p>
+</form>
+<script src="options.js"></script>
+</body>
+</html>
