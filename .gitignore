@@ -1,0 +1,4 @@
+web-ext-artifacts/
+/.idea/
+*.xpi
+*.zip
